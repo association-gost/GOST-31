@@ -47,7 +47,7 @@ window.CATALOGUE = [
   {
     id: 'peluche', titre: 'Peluche', court: 'Peluche',
     produits: [
-      { id: 'peluche-panthere', nom: 'Peluche panthère RAID', desc: 'Panthère noire couchée de 30 cm, toute douce, yeux dorés, collier bleu et écusson RAID tricolore brodé sur le poitrail.', prix: 25, unite: 'pièce', img: 'peluche-panthere.jpg', w: 900, h: 675, arrivage: true }
+      { id: 'peluche-panthere', nom: 'Peluche panthère RAID', desc: 'Panthère noire couchée de 30 cm, toute douce, yeux dorés, collier bleu et écusson RAID tricolore brodé sur le poitrail.', prix: 25, unite: 'pièce', img: 'peluche-panthere.jpg', w: 900, h: 675, stock: 100, arrivage: true }
     ]
   },
   {

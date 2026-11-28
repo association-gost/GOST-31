@@ -9,7 +9,7 @@ window.GROUPES = {
 
 // Stock (facultatif) : quantité restante par taille. Le site n'affiche que les tailles
 // encore disponibles (quantité > 0), jamais les quantités ; « Épuisé » si tout est à 0 ;
-// « dernière pièce » s'il en reste 1. Produit sans taille : « stock » = un nombre (rien d'affiché au-delà de 1). Sans quantités connues : « tailles » = liste des tailles disponibles.
+// « dernière pièce » s'il en reste 1. « arrivage: true » : produit en cours de livraison, réservable. Produit sans taille : « stock » = un nombre (rien d'affiché au-delà de 1). Sans quantités connues : « tailles » = liste des tailles disponibles.
 window.CATALOGUE = [
   {
     id: 'tshirts', groupe: 'textile', titre: 'T-shirts', court: 'T-shirts',
@@ -42,6 +42,12 @@ window.CATALOGUE = [
       { id: 'body-noir', nom: 'Body bébé noir', desc: 'Noir, manches courtes, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore, lettres blanches.', prix: 15, unite: 'pièce', img: 'body-noir.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] },
       { id: 'body-rose', nom: 'Body bébé rose', desc: 'Rose, manches courtes, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore.', prix: 15, unite: 'pièce', img: 'body-rose.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] },
       { id: 'body-bleu', nom: 'Body bébé bleu ciel', desc: 'Bleu ciel, manches courtes, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore, lettres noires.', prix: 15, unite: 'pièce', img: 'body-bleu.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] }
+    ]
+  },
+  {
+    id: 'peluche', titre: 'Peluche', court: 'Peluche',
+    produits: [
+      { id: 'peluche-panthere', nom: 'Peluche panthère RAID', desc: 'Panthère noire couchée de 30 cm, toute douce, yeux dorés, collier bleu et écusson RAID tricolore brodé sur le poitrail.', prix: 25, unite: 'pièce', img: 'peluche-panthere.jpg', w: 900, h: 675, arrivage: true }
     ]
   },
   {

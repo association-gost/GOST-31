@@ -157,6 +157,9 @@ a { color: inherit; text-underline-offset: .25em; }
 .credit p.desc { margin-top: 14px; color: #cfcfd2; max-width: 44ch; }
 .credit .prix { margin-top: 18px; font: 700 1.6rem/1 var(--titre); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .credit .prix small { font: 500 .9rem/1 var(--texte); letter-spacing: 0; color: var(--gris); margin-left: 6px; }
+.credit .tailles, .fiche-prix .tailles { margin-top: 12px; font-size: .9rem; color: #cfcfd2; }
+.tailles b { font: 400 .62rem/1.5 var(--titre); letter-spacing: .24em; text-transform: uppercase; color: var(--gris); margin-right: 8px; }
+.tailles.epuise { color: var(--rouge); font-weight: 700; }
 .credit .mention { margin-top: 14px; font-size: .82rem; color: var(--gris); max-width: 46ch; }
 .pellicule { position: absolute; right: var(--gouttiere); bottom: 3.2vh; display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .pellicule button { display: block; width: 58px; height: 40px; padding: 0; border: 1px solid #3a3a40; background: #000; cursor: pointer; opacity: .55; transition: opacity .3s, border-color .3s; }
@@ -456,6 +459,12 @@ a { color: inherit; text-underline-offset: .25em; }
     }).join('') + '</nav>';
   }
 
+  // Tailles encore disponibles (champ « stock » du catalogue), sans les quantités.
+  function tailles(p) {
+    if (!p.stock) return '';
+    var dispo = Object.keys(p.stock).filter(function (t) { return p.stock[t] > 0; });
+    return dispo.length ? '<p class="tailles"><b>Tailles disponibles</b>' + dispo.join(' · ') + '</p>' : '<p class="tailles epuise">Épuisé</p>';
+  }
   // Les plans
   var dejaVu = {};
   document.getElementById('plans').innerHTML = CATALOGUE.map(function (c) {
@@ -466,7 +475,7 @@ a { color: inherit; text-underline-offset: .25em; }
     }).join('');
     var credits = c.produits.map(function (p) {
       return '<div class="credit" data-produit="' + p.id + '"><p class="role">' + (n > 1 ? 'Dans le rôle' : 'Seul en scène') + '</p><h3>' + p.nom + '</h3><p class="desc">' + p.desc + '</p>' +
-        '<p class="prix">' + Outils.prix(p.prix) + '<small>' + p.unite + '</small></p>' + (c.alcool ? '<p class="mention">' + MENTION_ALCOOL + '</p>' : '') + '</div>';
+        '<p class="prix">' + Outils.prix(p.prix) + '<small>' + p.unite + '</small></p>' + tailles(p) + (c.alcool ? '<p class="mention">' + MENTION_ALCOOL + '</p>' : '') + '</div>';
     }).join('');
     if (!n) {   // rayon à venir
       prises = '<figure class="prise prise-bientot"><img src="assets/logo-clair-hd.png" alt="" loading="lazy"></figure>';
@@ -552,7 +561,7 @@ a { color: inherit; text-underline-offset: .25em; }
     // Le prix tel qu'affiché dans le rayon (prix barré et date de fin si une promo est en cours).
     var prix = document.getElementById('fiche-prix'), credit = document.querySelector('.credit[data-produit="' + p.id + '"]');
     prix.innerHTML = '';
-    if (credit) credit.querySelectorAll('.prix, .promo-fin').forEach(function (el) { prix.appendChild(el.cloneNode(true)); });
+    if (credit) credit.querySelectorAll('.prix, .promo-fin, .tailles').forEach(function (el) { prix.appendChild(el.cloneNode(true)); });
     else prix.innerHTML = '<p class="prix">' + Outils.prix(p.prix) + '<small>' + p.unite + '</small></p>';
     document.getElementById('fiche-commander').href = Outils.mailto('Bonjour,\nJe souhaite commander :\n- 1 × ' + p.nom + '\nPrécisions (taille, quantité…) : …\nNom : …\nMerci !');
     document.getElementById('fiche-nav').hidden = n < 2;

@@ -7,6 +7,8 @@ window.GROUPES = {
   textile: { titre: 'Textile', court: 'Textile', intro: 'Trois rayons à découvrir : t-shirts, pulls à capuche et doudoune sans manches.' }
 };
 
+// Stock (facultatif) : quantité restante par taille. Le site n'affiche que les tailles
+// encore disponibles (quantité > 0), jamais les quantités ; « Épuisé » si tout est à 0.
 window.CATALOGUE = [
   {
     id: 'tshirts', groupe: 'textile', titre: 'T-shirts', court: 'T-shirts',
@@ -20,10 +22,10 @@ window.CATALOGUE = [
   {
     id: 'pulls', groupe: 'textile', titre: 'Pulls à capuche', court: 'Pulls',
     produits: [
-      { id: 'pull-noir', nom: 'Pull à capuche noir', desc: 'Noir, grand écusson « Since 1985 » brodé ton sur ton sur la poitrine, poche kangourou.', prix: 50, unite: 'pièce', img: 'pull-noir.jpg', w: 900, h: 985 },
-      { id: 'pull-kaki', nom: 'Pull à capuche kaki', desc: 'Kaki, grand écusson « Since 1985 » brodé en noir sur la poitrine, poche kangourou.', prix: 50, unite: 'pièce', img: 'pull-kaki.jpg', w: 900, h: 985 },
-      { id: 'pull-marine-orange', nom: 'Pull à capuche marine et orange', desc: 'Bleu marine, grand écusson « Since 1985 » brodé en relief orange sur la poitrine, poche kangourou, petit drapeau en bas.', prix: 50, unite: 'pièce', img: 'pull-marine-orange.jpg', w: 900, h: 985 },
-      { id: 'pull-rose', nom: 'Pull à capuche rose', desc: 'Vieux rose, grand écusson « Since 1985 » embossé ton sur ton sur la poitrine, poche kangourou, petit drapeau en bas.', prix: 50, unite: 'pièce', img: 'pull-rose.jpg', w: 900, h: 985 }
+      { id: 'pull-noir', nom: 'Pull à capuche noir', desc: 'Noir, grand écusson « Since 1985 » brodé ton sur ton sur la poitrine, poche kangourou.', prix: 50, unite: 'pièce', img: 'pull-noir.jpg', w: 900, h: 985, stock: { XS: 0, S: 4, M: 3, L: 0, XL: 1 } },
+      { id: 'pull-kaki', nom: 'Pull à capuche kaki', desc: 'Kaki, grand écusson « Since 1985 » brodé en noir sur la poitrine, poche kangourou.', prix: 50, unite: 'pièce', img: 'pull-kaki.jpg', w: 900, h: 985, stock: { XS: 0, S: 4, M: 1, L: 1, XL: 0 } },
+      { id: 'pull-marine-orange', nom: 'Pull à capuche marine et orange', desc: 'Bleu marine, grand écusson « Since 1985 » brodé en relief orange sur la poitrine, poche kangourou, petit drapeau en bas.', prix: 50, unite: 'pièce', img: 'pull-marine-orange.jpg', w: 900, h: 985, stock: { XS: 0, S: 3, M: 5, L: 2, XL: 2 } },
+      { id: 'pull-rose', nom: 'Pull à capuche rose', desc: 'Vieux rose, grand écusson « Since 1985 » embossé ton sur ton sur la poitrine, poche kangourou, petit drapeau en bas.', prix: 50, unite: 'pièce', img: 'pull-rose.jpg', w: 900, h: 985, stock: { XS: 1, S: 0, M: 0, L: 3, XL: 0 } }
     ]
   },
   {

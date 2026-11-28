@@ -4,11 +4,12 @@
 // une page d'accueil qui présente ses sous-parties, puis chaque rayon comme d'habitude.
 // Les rayons restent séparés pour les promos et l'admin.
 window.GROUPES = {
-  textile: { titre: 'Textile', court: 'Textile', intro: 'Trois rayons à découvrir : t-shirts, pulls à capuche et doudoune sans manches.' }
+  textile: { titre: 'Textile', court: 'Textile', intro: 'Quatre rayons à découvrir : t-shirts, pulls à capuche, doudoune sans manches et bodies bébé.' }
 };
 
 // Stock (facultatif) : quantité restante par taille. Le site n'affiche que les tailles
-// encore disponibles (quantité > 0), jamais les quantités ; « Épuisé » si tout est à 0.
+// encore disponibles (quantité > 0), jamais les quantités ; « Épuisé » si tout est à 0 ;
+// « dernière pièce » s'il en reste 1. Sans quantités connues : « tailles » = liste des tailles disponibles.
 window.CATALOGUE = [
   {
     id: 'tshirts', groupe: 'textile', titre: 'T-shirts', court: 'T-shirts',
@@ -32,6 +33,15 @@ window.CATALOGUE = [
     id: 'doudoune', groupe: 'textile', titre: 'Doudoune sans manches', court: 'Doudoune',
     produits: [
       { id: 'doudoune', nom: 'Doudoune sans manches', desc: 'Noire, col montant, zip central et poches zippées. Panthère brodée sur la poitrine.', prix: 50, unite: 'pièce', img: 'doudoune.jpg', w: 822, h: 900 }
+    ]
+  },
+  {
+    id: 'bodies', groupe: 'textile', titre: 'Bodies bébé', court: 'Bodies',
+    produits: [
+      { id: 'body-blanc', nom: 'Body bébé blanc', desc: 'Blanc, manches courtes, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore.', prix: 15, unite: 'pièce', img: 'body-blanc.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] },
+      { id: 'body-noir', nom: 'Body bébé noir', desc: 'Noir, manches courtes, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore, lettres blanches.', prix: 15, unite: 'pièce', img: 'body-noir.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] },
+      { id: 'body-rose', nom: 'Body bébé rose', desc: 'Rose, manches courtes, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore.', prix: 15, unite: 'pièce', img: 'body-rose.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] },
+      { id: 'body-bleu', nom: 'Body bébé bleu ciel', desc: 'Bleu ciel, manches courtes, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore, lettres noires.', prix: 15, unite: 'pièce', img: 'body-bleu.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] }
     ]
   },
   {

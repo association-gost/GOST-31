@@ -462,6 +462,7 @@ a { color: inherit; text-underline-offset: .25em; }
 
   // Tailles encore disponibles (champ « stock » du catalogue), sans les quantités.
   function tailles(p) {
+    if (p.tailles) return '<p class="tailles"><b>Tailles disponibles</b>' + p.tailles.map(function (t) { return t.replace(/ /g, '&nbsp;'); }).join(' · ') + '</p>';
     if (!p.stock) return '';
     var dispo = Object.keys(p.stock).filter(function (t) { return p.stock[t] > 0; });
     return dispo.length ? '<p class="tailles"><b>Tailles disponibles</b>' + dispo.map(function (t) { return p.stock[t] === 1 ? t + ' <em>(dernière pièce)</em>' : t; }).join(' · ') + '</p>' : '<p class="tailles epuise">Épuisé</p>';

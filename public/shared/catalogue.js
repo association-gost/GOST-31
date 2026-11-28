@@ -93,6 +93,13 @@ window.CATALOGUE = [
     ]
   },
   // Rayons à venir : sans produit, ils affichent « Bientôt disponible » (pas de ligne au catalogue).
+  {
+    id: 'papeterie', titre: 'Papeterie', court: 'Papeterie',
+    produits: [
+      { id: 'bloc-notes', nom: 'Bloc-notes RAID', desc: 'Couverture noire souple, insigne RAID Police nationale et devise « Servir sans faillir » embossés ton sur ton. Pages lignées, fermeture élastique.', prix: 5, unite: 'pièce', img: 'bloc-notes.jpg', w: 900, h: 900 },
+      { id: 'stylo', nom: 'Stylo RAID', desc: 'Stylo bille noir mat à clip, embout stylet pour écran tactile. RAID et panthère gravés.', prix: 2.5, unite: 'pièce', img: 'stylo.jpg', w: 900, h: 900 }
+    ]
+  },
   { id: 'verrerie', titre: 'Verrerie', court: 'Verrerie', produits: [] },
   { id: 'ecussons', titre: 'Écussons', court: 'Écussons', produits: [] },
   {
@@ -114,7 +121,7 @@ window.MENTION_ALCOOL = 'L’abus d’alcool est dangereux pour la santé. À co
 
 // Petits utilitaires partagés : prix, lien mailto, bouton Copier.
 window.Outils = {
-  prix: function (n) { return n + ' €'; },
+  prix: function (n) { return (Math.round(n * 100) % 100 ? n.toFixed(2).replace('.', ',') : String(n)) + ' €'; },   // 2.5 → « 2,50 € »
   mailto: function (corps) {
     var c = window.COMMANDE;
     return 'mailto:' + c.mail + '?subject=' + encodeURIComponent(c.sujet) + '&body=' + encodeURIComponent(corps || c.modele);

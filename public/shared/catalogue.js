@@ -9,7 +9,7 @@ window.GROUPES = {
 
 // Stock (facultatif) : quantité restante par taille. Le site n'affiche que les tailles
 // encore disponibles (quantité > 0), jamais les quantités ; « Épuisé » si tout est à 0 ;
-// « dernière pièce » s'il en reste 1. Sans quantités connues : « tailles » = liste des tailles disponibles.
+// « dernière pièce » s'il en reste 1. Produit sans taille : « stock » = un nombre (rien d'affiché au-delà de 1). Sans quantités connues : « tailles » = liste des tailles disponibles.
 window.CATALOGUE = [
   {
     id: 'tshirts', groupe: 'textile', titre: 'T-shirts', court: 'T-shirts',
@@ -92,8 +92,8 @@ window.CATALOGUE = [
   {
     id: 'porte-cles', titre: 'Porte-clés', court: 'Porte-clés',
     produits: [
-      { id: 'porte-cles-r', nom: 'Porte-clés R tricolore', desc: 'En PVC souple. Grand R noir à la croix occitane sur trois griffes bleu, blanc, rouge. Anneau métal.', prix: 6, unite: 'pièce', img: 'porte-cles-r.jpg', w: 900, h: 985 },
-      { id: 'porte-cles-operateur', nom: 'Porte-clés opérateur RAID', desc: 'En PVC souple. Opérateur de profil, casque RAID et lunettes, logo R tricolore sur l’épaule. Anneau métal.', prix: 6, unite: 'pièce', img: 'porte-cles-operateur.jpg', w: 900, h: 985 }
+      { id: 'porte-cles-r', nom: 'Porte-clés R tricolore', desc: 'En PVC souple. Grand R noir à la croix occitane sur trois griffes bleu, blanc, rouge. Anneau métal.', prix: 6, unite: 'pièce', img: 'porte-cles-r.jpg', w: 900, h: 985, stock: 50 },
+      { id: 'porte-cles-operateur', nom: 'Porte-clés opérateur RAID', desc: 'En PVC souple. Opérateur de profil, casque RAID et lunettes, logo R tricolore sur l’épaule. Anneau métal.', prix: 6, unite: 'pièce', img: 'porte-cles-operateur.jpg', w: 900, h: 985, stock: 50 }
     ]
   }
 ];

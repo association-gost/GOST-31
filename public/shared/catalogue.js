@@ -89,7 +89,13 @@ window.CATALOGUE = [
   // Rayons à venir : sans produit, ils affichent « Bientôt disponible » (pas de ligne au catalogue).
   { id: 'verrerie', titre: 'Verrerie', court: 'Verrerie', produits: [] },
   { id: 'ecussons', titre: 'Écussons', court: 'Écussons', produits: [] },
-  { id: 'porte-cles', titre: 'Porte-clés', court: 'Porte-clés', produits: [] }
+  {
+    id: 'porte-cles', titre: 'Porte-clés', court: 'Porte-clés',
+    produits: [
+      { id: 'porte-cles-r', nom: 'Porte-clés R tricolore', desc: 'En PVC souple. Grand R noir à la croix occitane sur trois griffes bleu, blanc, rouge. Anneau métal.', prix: 6, unite: 'pièce', img: 'porte-cles-r.jpg', w: 900, h: 985 },
+      { id: 'porte-cles-operateur', nom: 'Porte-clés opérateur RAID', desc: 'En PVC souple. Opérateur de profil, casque RAID et lunettes, logo R tricolore sur l’épaule. Anneau métal.', prix: 6, unite: 'pièce', img: 'porte-cles-operateur.jpg', w: 900, h: 985 }
+    ]
+  }
 ];
 
 window.COMMANDE = {

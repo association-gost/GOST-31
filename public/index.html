@@ -399,8 +399,7 @@ a { color: inherit; text-underline-offset: .25em; }
 <main id="haut">
   <section class="ouverture" aria-label="Accueil">
     <div class="scene" id="scene"><div class="projecteur" id="projecteur"></div></div>
-    <video class="video-intro" id="video-evolution" src="assets/intro-evolution.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
-    <video class="video-intro" id="video-intro" src="assets/intro-panthere.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+    <video class="video-intro" id="video-intro" src="assets/intro-evolution.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="ouverture-texte" id="ouverture-texte">
       <p class="presente">L’antenne RAID de Toulouse présente</p>
       <h1>Les goodies de son association GOST 31</h1>
@@ -711,14 +710,14 @@ a { color: inherit; text-underline-offset: .25em; }
     });
   })();
 
-  // L'intro : la vidéo de la panthère (marche, se couche), coupée juste avant son propre fondu vers le logo
-  // sur fond blanc ; la panthère du logo clair apparaît à sa place, la caméra recule et RAID se construit.
+  // L'intro : la vidéo de l'évolution (du singe à l'opérateur, puis la panthère), coupée sur la panthère debout ;
+  // la panthère du logo clair apparaît à sa place, la caméra recule et RAID se construit.
   var rig = Panthere.creer(document.getElementById('scene'), {
     src: 'assets/logo-clair-hd.png', final: 'assets/logo-clair-hd.png', prefixe: 'b'
   });
   var video = document.getElementById('video-intro');
-  var COUPE = 2.55;                                      // s : panthère couchée, avant le fondu vers le fond blanc
-  var VID = { w: 864, h: 496, panthere: [127, 76, 730, 443] };  // panthère couchée dans la vidéo (px)
+  var COUPE = 3.95;                                      // s : fin de l'évolution, la panthère debout, tête vers la caméra
+  var VID = { w: 864, h: 496, panthere: [45, 162, 733, 463] };  // panthère debout à la fin de la vidéo (px)
   var cadreFinal = '-80 -60 860 1060';
   var texte = document.getElementById('ouverture-texte');
   var L = rig.lettres, hautes = [L.R, L.A, L.i, L.D];
@@ -734,45 +733,15 @@ a { color: inherit; text-underline-offset: .25em; }
     gsap.set(L.croix, { rotation: -200, scale: 0.3, opacity: 0, svgOrigin: '57 420' });
     gsap.set(rig.barres.bleu, { scaleX: 0, svgOrigin: '250 651' });
     gsap.set(rig.barres.rouge, { scaleX: 0, svgOrigin: '455 651' });
-    gsap.set(video, { opacity: 0, x: 0, y: 0, scale: 1, transformOrigin: '0 0' });
-    gsap.killTweensOf(evo); gsap.set(evo, { opacity: 1, x: 0, y: 0, scale: 1, transformOrigin: '0 0' });
-    cancelAnimationFrame(attenteEvo); evo.pause();
-  }
-  // L'évolution (vidéo générée) : du singe à quatre pattes à l'opérateur, puis la panthère debout,
-  // tête vers la caméra — la même pose que la première image de la vidéo de la panthère, qui prend le relais.
-  var evo = document.getElementById('video-evolution'), attenteEvo = null;
-  var RACCORD = { k: 1.21, dx: -60, dy: -140 };   // px vidéo : la panthère de fin d'évolution, agrandie et décalée, couvre celle du début de la vidéo
-  function jouerEvolution(fin) {
-    var fait = false;
-    function relais() {
-      if (fait) return; fait = true; cancelAnimationFrame(attenteEvo);
-      // la panthère de l'évolution glisse sur celle de la vidéo pendant le fondu
-      var r = evo.getBoundingClientRect(), s0 = Math.min(r.width / VID.w, r.height / VID.h), k = RACCORD.k;
-      var ox = (r.width - VID.w * s0) / 2, oy = (r.height - VID.h * s0) / 2;
-      gsap.to(evo, { x: ox * (1 - k) + RACCORD.dx * s0, y: oy * (1 - k) + RACCORD.dy * s0,
-        scale: k, transformOrigin: '0 0', duration: 0.45, ease: 'sine.inOut' });
-      gsap.to(evo, { opacity: 0, duration: 0.45, delay: 0.15, ease: 'sine.inOut' });
-      fin();
-    }
-    try { evo.currentTime = 0; } catch (e) {}
-    var p = evo.play(); if (p && p.catch) p.catch(relais);
-    (function guetter() {
-      if (evo.ended || (evo.duration && evo.currentTime >= evo.duration - 0.3)) { relais(); return; }
-      attenteEvo = requestAnimationFrame(guetter);
-    })();
+    gsap.set(video, { opacity: 1, x: 0, y: 0, scale: 1, transformOrigin: '0 0' });
   }
   function construire() {
     etatInitial();
     tl = gsap.timeline({ paused: true });
-    // 0. L'évolution, puis 1. la vidéo de la panthère joue ; la frise attend qu'elle arrive à la coupe.
+    // 1. La vidéo joue ; la frise attend qu'elle arrive à la coupe.
     tl.call(function () {
       if (tl.progress() > 0.5) return;
       tl.pause();
-      jouerEvolution(lancerVideo);
-    }, null, 0.01);
-    function lancerVideo() {
-      if (tl.progress() > 0.5) return;
-      gsap.to(video, { opacity: 1, duration: 0.5, ease: 'sine.inOut' });
       try { video.currentTime = 0; } catch (e) {}
       var p = video.play(); if (p && p.catch) p.catch(function () { reprendre(); });
       cancelAnimationFrame(attente);
@@ -780,7 +749,7 @@ a { color: inherit; text-underline-offset: .25em; }
         if (video.currentTime >= COUPE || video.ended) { reprendre(); return; }
         attente = requestAnimationFrame(guetter);
       })();
-    }
+    }, null, 0.01);
     var cible = { x: 0, y: 0, scale: 1 }, depart = { x: 0, y: 0, scale: 1 };
     function reprendre() {
       video.pause();
@@ -818,7 +787,6 @@ a { color: inherit; text-underline-offset: .25em; }
     tl.to([rig.panthere, L.croix, hautes, rig.barres.bleu, rig.barres.rouge], { opacity: 0, duration: 0.9, ease: 'power2.inOut' }, F + 0.05);
     tl.fromTo(texte, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', immediateRender: false }, F + 0.3);
     tl.call(function () { cancelAnimationFrame(attente); video.pause(); gsap.set(video, { opacity: 0 }); }, null, F + 1.5);
-    tl.set(evo, { opacity: 0 }, 0.04);   // passer l'intro : l'évolution disparaît aussi
     window.__tl = tl; return tl;
   }
 
@@ -842,12 +810,9 @@ a { color: inherit; text-underline-offset: .25em; }
   pub.addEventListener('click', function (e) { if (e.target === pub) pub.close(); });
   document.getElementById('pub-fermer').addEventListener('click', function () { pub.close(); });
   document.getElementById('pub-voir').addEventListener('click', function () { pub.close(); lenis.start(); });   // le défilement vers le rayon est fait par les liens internes
-  function prete(v) {
-    return new Promise(function (ok) {
-      if (v.readyState >= 3) ok(); else { v.addEventListener('canplaythrough', ok, { once: true }); v.addEventListener('error', ok, { once: true }); setTimeout(ok, 5000); }
-    });
-  }
-  var videoPrete = Promise.all([prete(video), prete(evo)]);
+  var videoPrete = new Promise(function (ok) {
+    if (video.readyState >= 3) ok(); else { video.addEventListener('canplaythrough', ok, { once: true }); video.addEventListener('error', ok, { once: true }); setTimeout(ok, 5000); }
+  });
   Panthere.porte({ passer: document.getElementById('passer'), construire: construire, attendre: videoPrete, apres: ouvrirSite });
   document.getElementById('revoir').addEventListener('click', function () {
     lenis.scrollTo(0, { immediate: true }); lenis.stop();

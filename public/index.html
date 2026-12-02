@@ -120,12 +120,6 @@ a { color: inherit; text-underline-offset: .25em; }
 .scene { position: absolute; inset: 0; }
 .projecteur { position: absolute; inset: 0; background: radial-gradient(ellipse 46% 34% at 50% 52%, rgba(255,255,255,.13), rgba(255,255,255,.03) 55%, transparent 75%); opacity: 0; }
 .panthere-svg { position: relative; width: 100%; height: 100%; display: block; overflow: visible; }
-.evolution { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.evo-bande { position: absolute; left: 0; top: 0; will-change: transform; }
-.evo-bande img { position: absolute; display: block; height: auto; max-width: none; opacity: 0; will-change: opacity, transform; }
-.evo-sol { position: absolute; left: -50vw; right: -50vw; height: 1px; background: linear-gradient(90deg, transparent, rgba(242,242,240,.28) 30%, rgba(242,242,240,.28) 70%, transparent); }
-.evo-flash { position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; opacity: 0;
-  background: radial-gradient(circle, #fff 0, rgba(255,236,190,.95) 14%, rgba(255,170,80,.35) 38%, rgba(255,140,60,0) 68%); mix-blend-mode: screen; }
 .video-intro { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .video-intro { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%); }
 @media (max-width: 820px), (orientation: portrait) { .video-intro { -webkit-mask-image: linear-gradient(180deg, transparent calc(50% - 31vw), #000 calc(50% - 22vw), #000 calc(50% + 20vw), transparent calc(50% + 29vw)); mask-image: linear-gradient(180deg, transparent calc(50% - 31vw), #000 calc(50% - 22vw), #000 calc(50% + 20vw), transparent calc(50% + 29vw)); } }
@@ -405,10 +399,7 @@ a { color: inherit; text-underline-offset: .25em; }
 <main id="haut">
   <section class="ouverture" aria-label="Accueil">
     <div class="scene" id="scene"><div class="projecteur" id="projecteur"></div></div>
-    <div class="evolution" id="evolution" aria-hidden="true"><div class="evo-bande" id="evo-bande">
-      <img src="assets/evolution/e1.webp" alt=""><img src="assets/evolution/e2.webp" alt=""><img src="assets/evolution/e3.webp" alt=""><img src="assets/evolution/e4.webp" alt=""><img src="assets/evolution/e5.webp" alt="">
-      <span class="evo-sol"></span><span class="evo-flash" id="evo-flash"></span>
-    </div></div>
+    <video class="video-intro" id="video-evolution" src="assets/intro-evolution.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
     <video class="video-intro" id="video-intro" src="assets/intro-panthere.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
     <div class="ouverture-texte" id="ouverture-texte">
       <p class="presente">L’antenne RAID de Toulouse présente</p>
@@ -744,69 +735,44 @@ a { color: inherit; text-underline-offset: .25em; }
     gsap.set(rig.barres.bleu, { scaleX: 0, svgOrigin: '250 651' });
     gsap.set(rig.barres.rouge, { scaleX: 0, svgOrigin: '455 651' });
     gsap.set(video, { opacity: 0, x: 0, y: 0, scale: 1, transformOrigin: '0 0' });
-    if (evoTl) evoTl.kill();
-    gsap.set(evolution, { autoAlpha: 1 }); gsap.set(evoFigs, { opacity: 0, x: 0, scale: 1, filter: 'none' }); gsap.set(evoFlash, { opacity: 0 });
+    gsap.killTweensOf(evo); gsap.set(evo, { opacity: 1, x: 0, y: 0, scale: 1, transformOrigin: '0 0' });
+    cancelAnimationFrame(attenteEvo); evo.pause();
   }
-  // L'évolution : cinq personnages découpés dans une gravure (assets/evolution), placés dans le repère de
-  // l'image d'origine (1536 × 1024) ; chacun apparaît, le précédent s'efface, la caméra suit, puis l'opérateur tire.
-  var evolution = document.getElementById('evolution'), evoBande = document.getElementById('evo-bande');
-  var evoFigs = [].slice.call(evoBande.querySelectorAll('img')), evoFlash = document.getElementById('evo-flash'), evoTl = null;
-  var EVO = { x0: 40, y0: 200, sol: 742, bouche: [1438, 306],
-    figs: [[40, 460, 335], [330, 370, 525], [535, 265, 750], [735, 200, 1015], [955, 205, 1445]],
-    centres: [187, 427, 642, 875, 1180] };
-  function placerEvolution() {
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var k = Math.min(0.72 * vh / 560, 0.82 * vw / 490);
-    var r = video.getBoundingClientRect(), s0 = Math.min(r.width / VID.w, r.height / VID.h);
-    var sol = r.top + (r.height - VID.h * s0) / 2 + 462 * s0;            // pattes de la panthère qui marche
-    evoBande.style.top = (sol - (EVO.sol - EVO.y0) * k) + 'px';
-    evoFigs.forEach(function (img, i) {
-      var f = EVO.figs[i];
-      img.style.left = (f[0] - EVO.x0) * k + 'px'; img.style.top = (f[1] - EVO.y0) * k + 'px'; img.style.width = (f[2] - f[0]) * k + 'px';
-    });
-    evoBande.querySelector('.evo-sol').style.top = (EVO.sol - EVO.y0) * k + 'px';
-    evoFlash.style.left = (EVO.bouche[0] - EVO.x0) * k + 'px'; evoFlash.style.top = (EVO.bouche[1] - EVO.y0) * k + 'px';
-    return function (i) { return vw / 2 - (EVO.centres[i] - EVO.x0) * k; };
-  }
+  // L'évolution (vidéo générée) : du singe à quatre pattes à l'opérateur, puis la panthère debout,
+  // tête vers la caméra — la même pose que la première image de la vidéo de la panthère, qui prend le relais.
+  var evo = document.getElementById('video-evolution'), attenteEvo = null;
+  var RACCORD = { k: 1.21, dx: -60, dy: -140 };   // px vidéo : la panthère de fin d'évolution, agrandie et décalée, couvre celle du début de la vidéo
   function jouerEvolution(fin) {
-    var cadrer = placerEvolution(), pas = 0.78, op = evoFigs[4];
-    if (evoTl) evoTl.kill();
-    evoTl = gsap.timeline({ onComplete: fin });
-    evoTl.fromTo(evoBande, { x: cadrer(0) + 160 }, { x: cadrer(0), duration: pas, ease: 'power2.out' }, 0);
-    evoFigs.forEach(function (img, i) {
-      var t = i * pas;
-      if (i) evoTl.to(evoBande, { x: cadrer(i), duration: pas, ease: 'power2.inOut' }, t - 0.12);
-      evoTl.fromTo(img, { opacity: 0, x: -36, filter: 'brightness(2.6)' }, { opacity: 1, x: 0, filter: 'brightness(1)', duration: 0.6, ease: 'power2.out' }, t);
-      if (i) evoTl.to(evoFigs[i - 1], { opacity: 0.16, duration: 0.5, ease: 'sine.inOut' }, t + 0.05);
-    });
-    // L'opérateur se met en joue et tire deux fois.
-    var tir = 4 * pas + 0.75;
-    [0, 0.24].forEach(function (d) {
-      evoTl.fromTo(evoFlash, { opacity: 1, scale: 0.6 }, { opacity: 0, scale: 1.5, duration: 0.22, ease: 'power2.out', immediateRender: false }, tir + d);
-      evoTl.fromTo(op, { x: -7 }, { x: 0, duration: 0.2, ease: 'power2.out', immediateRender: false }, tir + d);
-    });
-    // La panthère prend le relais : la frise s'efface pendant que la vidéo apparaît.
-    var relais = tir + 0.75;
-    evoTl.to(evoFigs.slice(0, 4), { opacity: 0, duration: 0.4, ease: 'sine.in' }, relais - 0.3);
-    evoTl.to(op, { opacity: 0, scale: 1.04, transformOrigin: '50% 100%', duration: 0.7, ease: 'sine.inOut' }, relais);
-    evoTl.call(function () { fin(); }, null, relais + 0.05);
-    evoTl.eventCallback('onComplete', null);
-    return evoTl;
+    var fait = false;
+    function relais() {
+      if (fait) return; fait = true; cancelAnimationFrame(attenteEvo);
+      // la panthère de l'évolution glisse sur celle de la vidéo pendant le fondu
+      var r = evo.getBoundingClientRect(), s0 = Math.min(r.width / VID.w, r.height / VID.h), k = RACCORD.k;
+      var ox = (r.width - VID.w * s0) / 2, oy = (r.height - VID.h * s0) / 2;
+      gsap.to(evo, { x: ox * (1 - k) + RACCORD.dx * s0, y: oy * (1 - k) + RACCORD.dy * s0,
+        scale: k, transformOrigin: '0 0', duration: 0.45, ease: 'sine.inOut' });
+      gsap.to(evo, { opacity: 0, duration: 0.45, delay: 0.15, ease: 'sine.inOut' });
+      fin();
+    }
+    try { evo.currentTime = 0; } catch (e) {}
+    var p = evo.play(); if (p && p.catch) p.catch(relais);
+    (function guetter() {
+      if (evo.ended || (evo.duration && evo.currentTime >= evo.duration - 0.3)) { relais(); return; }
+      attenteEvo = requestAnimationFrame(guetter);
+    })();
   }
   function construire() {
     etatInitial();
     tl = gsap.timeline({ paused: true });
-    // 0. L'évolution : du singe à l'opérateur qui tire, puis la panthère (la vidéo) prend le relais.
-    // 1. La vidéo joue ; la frise attend qu'elle arrive à la coupe.
+    // 0. L'évolution, puis 1. la vidéo de la panthère joue ; la frise attend qu'elle arrive à la coupe.
     tl.call(function () {
       if (tl.progress() > 0.5) return;
       tl.pause();
       jouerEvolution(lancerVideo);
     }, null, 0.01);
-    tl.set(evolution, { autoAlpha: 0 }, 0.04);
     function lancerVideo() {
       if (tl.progress() > 0.5) return;
-      gsap.to(video, { opacity: 1, duration: 0.6, ease: 'sine.out' });
+      gsap.to(video, { opacity: 1, duration: 0.5, ease: 'sine.inOut' });
       try { video.currentTime = 0; } catch (e) {}
       var p = video.play(); if (p && p.catch) p.catch(function () { reprendre(); });
       cancelAnimationFrame(attente);
@@ -852,6 +818,7 @@ a { color: inherit; text-underline-offset: .25em; }
     tl.to([rig.panthere, L.croix, hautes, rig.barres.bleu, rig.barres.rouge], { opacity: 0, duration: 0.9, ease: 'power2.inOut' }, F + 0.05);
     tl.fromTo(texte, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, ease: 'expo.out', immediateRender: false }, F + 0.3);
     tl.call(function () { cancelAnimationFrame(attente); video.pause(); gsap.set(video, { opacity: 0 }); }, null, F + 1.5);
+    tl.set(evo, { opacity: 0 }, 0.04);   // passer l'intro : l'évolution disparaît aussi
     window.__tl = tl; return tl;
   }
 
@@ -875,9 +842,12 @@ a { color: inherit; text-underline-offset: .25em; }
   pub.addEventListener('click', function (e) { if (e.target === pub) pub.close(); });
   document.getElementById('pub-fermer').addEventListener('click', function () { pub.close(); });
   document.getElementById('pub-voir').addEventListener('click', function () { pub.close(); lenis.start(); });   // le défilement vers le rayon est fait par les liens internes
-  var videoPrete = new Promise(function (ok) {
-    if (video.readyState >= 3) ok(); else { video.addEventListener('canplaythrough', ok, { once: true }); video.addEventListener('error', ok, { once: true }); setTimeout(ok, 5000); }
-  });
+  function prete(v) {
+    return new Promise(function (ok) {
+      if (v.readyState >= 3) ok(); else { v.addEventListener('canplaythrough', ok, { once: true }); v.addEventListener('error', ok, { once: true }); setTimeout(ok, 5000); }
+    });
+  }
+  var videoPrete = Promise.all([prete(video), prete(evo)]);
   Panthere.porte({ passer: document.getElementById('passer'), construire: construire, attendre: videoPrete, apres: ouvrirSite });
   document.getElementById('revoir').addEventListener('click', function () {
     lenis.scrollTo(0, { immediate: true }); lenis.stop();

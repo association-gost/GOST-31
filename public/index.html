@@ -473,7 +473,7 @@ a { color: inherit; text-underline-offset: .25em; }
       <p class="pub-sur">Arrive très bientôt</p>
       <h2 id="pub-titre">La panthère RAID en peluche</h2>
       <p class="pub-desc">30 cm de douceur, écusson RAID tricolore brodé. Le cadeau parfait pour les petits… et les grands.</p>
-      <p class="pub-prix"><strong>25 €</strong><span>En cours de livraison</span></p>
+      <p class="pub-prix"><strong>30 €</strong><span>En cours de livraison</span></p>
       <div class="pub-actions">
         <a class="bouton-blanc" id="pub-reserver" href="#">Réserver la mienne</a>
         <a class="bouton-ligne" id="pub-voir" href="#plan-peluche">Voir la peluche</a>
@@ -834,7 +834,7 @@ a { color: inherit; text-underline-offset: .25em; }
   function ouvrirSite() { bandeau.classList.add('visible'); document.getElementById('barre').classList.add('visible'); lenis.start(); ScrollTrigger.refresh(); setTimeout(montrerPub, 700); }
   // Pub de lancement de la peluche : à chaque ouverture du site (après l'intro).
   var pub = document.getElementById('pub');
-  document.getElementById('pub-reserver').href = Outils.mailto('Bonjour,\nJe souhaite réserver :\n- 1 × Peluche panthère RAID (25 €)\nQuantité : …\nNom : …\nMerci !');
+  document.getElementById('pub-reserver').href = Outils.mailto('Bonjour,\nJe souhaite réserver :\n- 1 × Peluche panthère RAID (30 €)\nQuantité : …\nNom : …\nMerci !');
   function montrerPub() {
     if (pub.open || fiche.open) return;
     pub.showModal(); lenis.stop();

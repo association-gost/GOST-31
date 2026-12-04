@@ -14,8 +14,8 @@ window.CATALOGUE = [
   {
     id: 'tshirts', groupe: 'textile', titre: 'T-shirts', court: 'T-shirts',
     produits: [
-      { id: 'tshirt-breacher', nom: 'T-shirt Breacher', desc: 'Sable, logo Breacher sur la poitrine et grand marquage vertical dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-breacher.jpg', w: 900, h: 600 },
-      { id: 'tshirt-omega', nom: 'T-shirt Omega', desc: 'Sable, logo Omega sur la poitrine et grand marquage vertical dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-omega.jpg', w: 900, h: 600 },
+      { id: 'tshirt-breacher', nom: 'T-shirt Breacher', desc: 'Green Ranger, logo Breacher sur la poitrine et grand marquage vertical dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-breacher.jpg', w: 900, h: 600 },
+      { id: 'tshirt-omega', nom: 'T-shirt Omega', desc: 'Green Ranger, logo Omega sur la poitrine et grand marquage vertical dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-omega.jpg', w: 900, h: 600 },
       { id: 'tshirt-noir', nom: 'T-shirt noir camouflage', desc: 'Logo RAID camouflage gris sur la poitrine, grand sceau Police Nationale dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-noir.jpg', w: 900, h: 600 },
       { id: 'tshirt-sable', nom: 'T-shirt Green Ranger', desc: 'Green Ranger, écusson sur la poitrine, drapeau sur la manche, grand RAID noir dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-sable.jpg', w: 900, h: 600 }
     ]

@@ -83,6 +83,12 @@ window.CATALOGUE = [
     ]
   },
   {
+    id: 'couteau', titre: 'Couteau', court: 'Couteau', mention: 'Vente réservée aux personnes majeures.',
+    produits: [
+      { id: 'couteau-secours', nom: 'Couteau de secours RAID', desc: 'Lame inox 420 microdentée à revêtement titane, manche acier/aluminium aspect carbone, RAID en relief. Assemblage vissé pour une ouverture fluide dans le temps, verrouillage Liner Lock qui maintient la lame en position. Doté d’un brise-vitre et d’un coupe-ceinture : un outil de secours au quotidien.', prix: 40, unite: 'pièce', img: 'couteau-secours.jpg', w: 900, h: 985 }
+    ]
+  },
+  {
     id: 'mugs', titre: 'Mugs', court: 'Mugs',
     produits: [
       { id: 'mug-inox', nom: 'Mug inox RAID', desc: 'Acier inoxydable brossé, logo RAID gravé, anse en acier.', prix: 10, unite: 'pièce', img: 'mug-inox.jpg', w: 900, h: 900 },

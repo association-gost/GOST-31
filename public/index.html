@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <title>GOST 31 · Les goodies</title>
-<meta name="description" content="Les goodies de GOST 31 : t-shirts, casquettes, pulls, doudoune, bodies bébé, peluche, porte-clés, papeterie, gourdes, serviettes et foutas, pétanque, montres et mugs. Commande par e-mail.">
+<meta name="description" content="Les goodies de GOST 31 : t-shirts, casquettes, pulls, doudoune, bodies bébé, peluche, porte-clés, papeterie, gourdes, couteau, serviettes et foutas, pétanque, montres et mugs. Commande par e-mail.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/polices/polices.css">
@@ -158,6 +158,7 @@ a { color: inherit; text-underline-offset: .25em; }
 .credit .prix { margin-top: 18px; font: 700 1.6rem/1 var(--titre); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .credit .prix small { font: 500 .9rem/1 var(--texte); letter-spacing: 0; color: var(--gris); margin-left: 6px; }
 .credit .tailles, .fiche-prix .tailles { margin-top: 12px; font-size: .9rem; color: #cfcfd2; }
+.fiche-prix .mention { margin-top: 12px; font-size: .82rem; color: var(--gris); }
 .tailles b { font: 400 .62rem/1.5 var(--titre); letter-spacing: .24em; text-transform: uppercase; color: var(--gris); margin-right: 8px; }
 .tailles em { font-style: normal; color: var(--gris); font-size: .85em; }
 .tailles.epuise { color: var(--rouge); font-weight: 700; }
@@ -535,7 +536,7 @@ a { color: inherit; text-underline-offset: .25em; }
     }).join('');
     var credits = c.produits.map(function (p) {
       return '<div class="credit" data-produit="' + p.id + '"><p class="role">' + (n > 1 ? 'Dans le rôle' : 'Seul en scène') + '</p><h3>' + p.nom + '</h3><p class="desc">' + p.desc + '</p>' +
-        '<p class="prix">' + Outils.prix(p.prix) + '<small>' + p.unite + '</small></p>' + tailles(p) + (c.alcool ? '<p class="mention">' + MENTION_ALCOOL + '</p>' : '') + '</div>';
+        '<p class="prix">' + Outils.prix(p.prix) + '<small>' + p.unite + '</small></p>' + tailles(p) + (c.alcool ? '<p class="mention">' + MENTION_ALCOOL + '</p>' : '') + (c.mention ? '<p class="mention">' + c.mention + '</p>' : '') + '</div>';
     }).join('');
     if (!n) {   // rayon à venir
       prises = '<figure class="prise prise-bientot"><img src="assets/logo-clair-hd.png" alt="" loading="lazy"></figure>';
@@ -594,7 +595,7 @@ a { color: inherit; text-underline-offset: .25em; }
   document.getElementById('liste-credits').innerHTML = CATALOGUE.filter(function (c) { return c.produits.length; }).map(function (c) {
     return '<div class="bloc-credits"><h3>' + (c.groupe ? (GROUPES[c.groupe] || { titre: c.groupe }).titre + ' · ' : '') + c.titre + '</h3>' + c.produits.map(function (p) {
       return '<div class="ligne" data-produit="' + p.id + '"><button type="button" class="nom" data-rayon="' + c.id + '" data-i="' + c.produits.indexOf(p) + '">' + p.nom + '</button><span class="montant">' + Outils.prix(p.prix) + '<small>' + p.unite + '</small></span></div>';
-    }).join('') + (c.alcool ? '<p class="mention">' + MENTION_ALCOOL + '</p>' : '') + '</div>';
+    }).join('') + (c.alcool ? '<p class="mention">' + MENTION_ALCOOL + '</p>' : '') + (c.mention ? '<p class="mention">' + c.mention + '</p>' : '') + '</div>';
   }).join('');
 
   var mail = COMMANDE.mail;
@@ -621,7 +622,7 @@ a { color: inherit; text-underline-offset: .25em; }
     // Le prix tel qu'affiché dans le rayon (prix barré et date de fin si une promo est en cours).
     var prix = document.getElementById('fiche-prix'), credit = document.querySelector('.credit[data-produit="' + p.id + '"]');
     prix.innerHTML = '';
-    if (credit) credit.querySelectorAll('.prix, .promo-fin, .tailles').forEach(function (el) { prix.appendChild(el.cloneNode(true)); });
+    if (credit) credit.querySelectorAll('.prix, .promo-fin, .tailles, .mention').forEach(function (el) { prix.appendChild(el.cloneNode(true)); });
     else prix.innerHTML = '<p class="prix">' + Outils.prix(p.prix) + '<small>' + p.unite + '</small></p>';
     document.getElementById('fiche-commander').href = Outils.mailto('Bonjour,\nJe souhaite commander :\n- 1 × ' + p.nom + '\nPrécisions (taille, quantité…) : …\nNom : …\nMerci !');
     document.getElementById('fiche-nav').hidden = n < 2;

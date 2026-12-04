@@ -94,6 +94,13 @@ window.CATALOGUE = [
   },
   // Rayons à venir : sans produit, ils affichent « Bientôt disponible » (pas de ligne au catalogue).
   {
+    id: 'gourdes', titre: 'Gourdes', court: 'Gourdes',
+    produits: [
+      { id: 'gourde-noire', nom: 'Gourde noire RAID', desc: 'Gourde en métal noir mat, 550 ml, bouchon vissé. Insigne RAID « Since 1985 » gravé argent.', prix: 20, unite: 'pièce', img: 'gourde-noire.jpg', w: 900, h: 900 },
+      { id: 'gourde-cuivre', nom: 'Gourde cuivre RAID', desc: 'Gourde en métal finition cuivre brossé, 550 ml, bouchon vissé. Insigne RAID « Since 1985 » gravé.', prix: 20, unite: 'pièce', img: 'gourde-cuivre.jpg', w: 900, h: 900 }
+    ]
+  },
+  {
     id: 'papeterie', titre: 'Papeterie', court: 'Papeterie',
     produits: [
       { id: 'bloc-notes', nom: 'Bloc-notes RAID', desc: 'Couverture noire souple, insigne RAID Police nationale et devise « Servir sans faillir » embossés ton sur ton. Pages lignées, fermeture élastique.', prix: 5, unite: 'pièce', img: 'bloc-notes.jpg', w: 900, h: 900 },

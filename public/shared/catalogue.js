@@ -17,7 +17,12 @@ window.CATALOGUE = [
       { id: 'tshirt-breacher', nom: 'T-shirt Breacher', desc: 'Green Ranger, logo Breacher sur la poitrine et grand marquage vertical dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-breacher.jpg', w: 900, h: 600 },
       { id: 'tshirt-omega', nom: 'T-shirt Omega', desc: 'Green Ranger, logo Omega sur la poitrine et grand marquage vertical dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-omega.jpg', w: 900, h: 600 },
       { id: 'tshirt-noir', nom: 'T-shirt noir camouflage', desc: 'Logo RAID camouflage gris sur la poitrine, grand sceau Police Nationale dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-noir.jpg', w: 900, h: 600 },
-      { id: 'tshirt-sable', nom: 'T-shirt Green Ranger', desc: 'Green Ranger, écusson sur la poitrine, drapeau sur la manche, grand RAID noir dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-sable.jpg', w: 900, h: 600 }
+      { id: 'tshirt-sable', nom: 'T-shirt Green Ranger', desc: 'Green Ranger, écusson sur la poitrine, drapeau sur la manche, grand RAID noir dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-sable.jpg', w: 900, h: 600 },
+      { id: 'tshirt-since-rose', nom: 'T-shirt Since 1985 rose', desc: 'Rose, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » bordeaux dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-since-rose.jpg', w: 900, h: 600, tailles: ['10/12 ans', 'XS', 'S', 'M', 'L', 'XL'] },
+      { id: 'tshirt-since-vert', nom: 'T-shirt Since 1985 vert olive', desc: 'Vert olive, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » sable dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-since-vert.jpg', w: 900, h: 600, tailles: ['10/12 ans', 'XS', 'S', 'M', 'L', 'XL'] },
+      { id: 'tshirt-since-anthracite', nom: 'T-shirt Since 1985 anthracite', desc: 'Gris anthracite, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » blanc dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-since-anthracite.jpg', w: 900, h: 600, tailles: ['10/12 ans', 'XS', 'S', 'M', 'L', 'XL'] },
+      { id: 'tshirt-since-noir', nom: 'T-shirt Since 1985 noir', desc: 'Noir, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » gris dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-since-noir.jpg', w: 900, h: 600, tailles: ['10/12 ans', 'XS', 'S', 'M', 'L', 'XL'] },
+      { id: 'tshirt-since-blanc', nom: 'T-shirt Since 1985 blanc', desc: 'Blanc, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » gris dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-since-blanc.jpg', w: 900, h: 600, tailles: ['10/12 ans', 'XS', 'S', 'M', 'L', 'XL'] }
     ]
   },
   {

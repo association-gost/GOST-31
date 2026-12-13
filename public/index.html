@@ -148,6 +148,13 @@ a { color: inherit; text-underline-offset: .25em; }
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 88%, transparent 100%);
           mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 88%, transparent 100%); }
 .titre-plan { position: absolute; left: var(--gouttiere); top: calc(max(11vh, calc(var(--bandeau) + 78px)) + 34px); max-width: 40vw; }
+/* Bandeau « Rupture de stock » posé au centre de la photo (produit épuisé) */
+.prise-rupture { container-type: size; }
+.rupture { position: absolute; z-index: 2; top: 50%; right: calc(4vw + min(62vw, 100cqh * var(--r, 1)) / 2); transform: translate(50%, -50%) rotate(-12deg);
+  background: var(--rouge); color: #fff; font: 700 clamp(.8rem, 1.6vw, 1.25rem)/1 var(--titre); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap;
+  padding: .9em 1.6em .85em; box-shadow: 0 10px 30px rgba(0,0,0,.55); pointer-events: none; }
+.fiche-image { position: relative; }
+.fiche-image .rupture { right: 50%; }
 .titre-plan h2 { font-size: clamp(1.5rem, 3.4vw, 3rem); letter-spacing: .2em; }
 .titre-plan p { margin-top: 12px; font: 400 .68rem/1.6 var(--titre); letter-spacing: .3em; text-transform: uppercase; color: var(--gris); }
 .credits { position: absolute; left: var(--gouttiere); bottom: calc(11vh + 40px); width: min(38vw, 520px); }
@@ -286,6 +293,8 @@ a { color: inherit; text-underline-offset: .25em; }
 .sans-mouvement .cadre { height: auto; overflow: visible; padding: 12vh 0; }
 .sans-mouvement .ecran, .sans-mouvement .prise, .sans-mouvement .credit, .sans-mouvement .credits, .sans-mouvement .titre-plan, .sans-mouvement .pellicule, .sans-mouvement .compteur { position: static; opacity: 1; width: auto; max-width: none; }
 .sans-mouvement .prise img { position: static; width: 100%; height: 60vh; }
+.sans-mouvement .prise-rupture { position: relative; container-type: normal; }
+.sans-mouvement .rupture { right: 50%; }
 .sans-mouvement .credit { margin: 18px var(--gouttiere) 48px; }
 .sans-mouvement .pellicule, .sans-mouvement .compteur { display: none; }
 
@@ -316,6 +325,7 @@ a { color: inherit; text-underline-offset: .25em; }
   .raccourcis a[aria-current="true"] .vignette img { opacity: 1; }
   .raccourcis a:active { background: #1d1d22; }
   .ecran { top: calc(136px + var(--bandeau)); bottom: auto; height: min(40vh, calc(100svh - 136px - var(--bandeau) - 300px)); }
+  .rupture { right: 50%; }
   .prise img { left: 0; right: 0; width: 100%; object-position: center; -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); }
   .titre-plan { top: calc(148px + var(--bandeau)); max-width: none; right: var(--gouttiere); }
   .titre-plan h2 { font-size: 1.2rem; text-shadow: 0 1px 12px #000; }
@@ -527,13 +537,21 @@ a { color: inherit; text-underline-offset: .25em; }
     var dispo = Object.keys(p.stock).filter(function (t) { return p.stock[t] > 0; });
     return dispo.length ? '<p class="tailles"><b>Tailles disponibles</b>' + dispo.map(function (t) { return p.stock[t] === 1 ? t + ' <em>(dernière pièce)</em>' : t; }).join(' · ') + '</p>' : '<p class="tailles epuise">Épuisé</p>';
   }
+  // Produit entièrement épuisé : bandeau « Rupture de stock » sur la photo.
+  function rupture(p) {
+    if (p.arrivage || p.tailles || p.stock == null) return false;
+    if (typeof p.stock === 'number') return p.stock === 0;
+    return !Object.keys(p.stock).some(function (t) { return p.stock[t] > 0; });
+  }
+  var BANDEAU_RUPTURE = '<span class="rupture" aria-hidden="true">Rupture de stock</span>';
   // Les plans
   var dejaVu = {};
   document.getElementById('plans').innerHTML = CATALOGUE.map(function (c) {
     var n = c.produits.length, avant = '';
     if (c.groupe && !dejaVu[c.groupe]) { dejaVu[c.groupe] = true; avant = accueilGroupe(c.groupe); }
     var prises = c.produits.map(function (p, i) {
-      return '<figure class="prise"><img src="assets/produits/' + p.img + '" alt="' + p.nom + '" width="' + p.w + '" height="' + p.h + '"' + (i ? ' loading="lazy"' : '') + '></figure>';
+      var r = rupture(p);
+      return '<figure class="prise' + (r ? ' prise-rupture" style="--r:' + (p.w / p.h).toFixed(4) : '') + '"><img src="assets/produits/' + p.img + '" alt="' + p.nom + '" width="' + p.w + '" height="' + p.h + '"' + (i ? ' loading="lazy"' : '') + '>' + (r ? BANDEAU_RUPTURE : '') + '</figure>';
     }).join('');
     var credits = c.produits.map(function (p) {
       return '<div class="credit" data-produit="' + p.id + '"><p class="role">' + (n > 1 ? 'Dans le rôle' : 'Seul en scène') + '</p><h3>' + p.nom + '</h3><p class="desc">' + p.desc + '</p>' +
@@ -617,6 +635,9 @@ a { color: inherit; text-underline-offset: .25em; }
     var c = ficheRayon, p = c.produits[ficheI], n = c.produits.length;
     var img = document.getElementById('fiche-img');
     img.src = 'assets/produits/' + p.img; img.alt = p.nom; img.width = p.w; img.height = p.h;
+    var fig = img.parentNode, vieux = fig.querySelector('.rupture');
+    if (vieux) vieux.remove();
+    if (rupture(p)) fig.insertAdjacentHTML('beforeend', BANDEAU_RUPTURE);
     document.getElementById('fiche-rayon').textContent = (c.groupe ? (GROUPES[c.groupe] || { titre: c.groupe }).titre + ' · ' : '') + c.titre;
     document.getElementById('fiche-nom').textContent = p.nom;
     document.getElementById('fiche-desc').textContent = p.desc;

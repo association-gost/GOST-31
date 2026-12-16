@@ -77,7 +77,7 @@ window.CATALOGUE = [
   {
     id: 'petanque', titre: 'Pétanque', court: 'Pétanque',
     produits: [
-      { id: 'petanque', nom: 'Boules de pétanque OBUT', desc: 'Modèle lisse, 100 % inox, Ø 73 mm, 620 g minimum. Gravées RAID, livrées avec pochette.', prix: 75, unite: 'les 3 boules', img: 'petanque.jpg', w: 900, h: 600 }
+      { id: 'petanque', nom: 'Boules de pétanque OBUT', desc: 'Modèle lisse, 100 % inox, Ø 73 mm, 620 g minimum. Gravées RAID, livrées avec pochette.', prix: 75, unite: 'les 3 boules', img: 'petanque.jpg', w: 900, h: 600, stock: 0 }
     ]
   },
   {

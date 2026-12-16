@@ -532,6 +532,7 @@ a { color: inherit; text-underline-offset: .25em; }
   function tailles(p) {
     if (p.arrivage) return '<p class="tailles arrivage">En cours de livraison · réservez la vôtre</p>';
     if (p.tailles) return '<p class="tailles"><b>Tailles disponibles</b>' + p.tailles.map(function (t) { return t.replace(/ /g, '&nbsp;'); }).join(' · ') + '</p>';
+    if (p.plusDe) return '<p class="tailles epuise">Plus de taille ' + p.plusDe.join(', ') + '</p>';
     if (p.stock == null) return '';
     if (typeof p.stock === 'number') return p.stock > 1 ? '' : p.stock === 1 ? '<p class="tailles">Dernière pièce</p>' : '<p class="tailles epuise">Épuisé</p>';
     var dispo = Object.keys(p.stock).filter(function (t) { return p.stock[t] > 0; });

@@ -346,7 +346,10 @@ a { color: inherit; text-underline-offset: .25em; }
   .credit h3 { font-size: 1.15rem; margin-top: 10px; }
   .credit p.desc { font-size: .95rem; margin-top: 10px; }
   .credit .prix { font-size: 1.25rem; margin-top: 12px; }
-  .pellicule { left: var(--gouttiere); right: auto; bottom: 26px; }
+  /* Téléphone : la bande de miniatures défile au doigt quand il y a beaucoup de modèles. */
+  .pellicule { left: var(--gouttiere); right: var(--gouttiere); bottom: 26px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; }
+  .pellicule::-webkit-scrollbar { display: none; }
+  .pellicule li { flex: none; scroll-snap-align: center; }
   .pellicule button { width: 46px; height: 34px; }
   .compteur { display: none; }
   .ligne { gap: 0 16px; }
@@ -563,7 +566,7 @@ a { color: inherit; text-underline-offset: .25em; }
       prises = '<figure class="prise prise-bientot"><img src="assets/logo-clair-hd.png" alt="" loading="lazy"></figure>';
       credits = '<div class="credit"><p class="role">Prochainement</p><h3>Bientôt disponible</h3><p class="desc">Les modèles arrivent très vite. En attendant, écrivez-nous pour en savoir plus.</p></div>';
     }
-    var pell = n > 1 ? '<ol class="pellicule" aria-label="Produits">' + c.produits.map(function (p, i) {
+    var pell = n > 1 ? '<ol class="pellicule" aria-label="Produits" data-lenis-prevent>' + c.produits.map(function (p, i) {
       return '<li><button type="button" data-i="' + i + '" aria-label="' + p.nom + '"><img src="assets/produits/' + p.img + '" alt="" loading="lazy"></button></li>';
     }).join('') + '</ol>' : '';
     return avant + '<section class="plan" id="plan-' + c.id + '" data-n="' + n + '" aria-labelledby="t-' + c.id + '"><div class="cadre">' +
@@ -886,6 +889,7 @@ a { color: inherit; text-underline-offset: .25em; }
     var ecran = plan.querySelector('.ecran'), prises = plan.querySelectorAll('.prise'), credits = plan.querySelectorAll('.credit');
     var titre = plan.querySelector('.titre-plan'), boutons = plan.querySelectorAll('.pellicule button'), compteur = plan.querySelector('.compteur');
     var parProduit = 0.85; // écrans de défilement par produit
+    var pell = plan.querySelector('.pellicule'), courant = 0;
     var tlp = gsap.timeline({ scrollTrigger: {
       trigger: plan, start: 'top top', end: function () { return '+=' + window.innerHeight * (0.6 + n * parProduit); },
       pin: cadre, scrub: 0.8, invalidateOnRefresh: true,
@@ -893,6 +897,11 @@ a { color: inherit; text-underline-offset: .25em; }
         var i = Math.min(n - 1, Math.max(0, Math.floor((s.progress * (0.6 + n * parProduit) - 0.45) / parProduit)));
         boutons.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
         if (compteur) compteur.textContent = (i + 1) + ' / ' + n;
+        // La miniature du produit affiché reste visible dans la bande (téléphone).
+        if (i !== courant && pell && pell.scrollWidth > pell.clientWidth) {
+          var bt = boutons[i]; pell.scrollTo({ left: bt.parentNode.offsetLeft - (pell.clientWidth - bt.offsetWidth) / 2, behavior: 'smooth' });
+        }
+        courant = i;
       }
     } });
     tlp.fromTo(ecran, { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.45, ease: 'power3.inOut' }, 0);
@@ -912,13 +921,25 @@ a { color: inherit; text-underline-offset: .25em; }
     });
     tlp.to({}, { duration: 0.15 });
     plan._st = tlp.scrollTrigger; plan._frac = n ? (0.45 + 0.4 * parProduit) / (0.6 + n * parProduit) : 0.6;
-    boutons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var st = tlp.scrollTrigger, i = +b.dataset.i;
-        var frac = (0.45 + (i + 0.45) * parProduit) / (0.6 + n * parProduit);
-        lenis.scrollTo(st.start + (st.end - st.start) * frac, { duration: 1.2 });
-      });
-    });
+    function allerA(i) {
+      if (i < 0 || i > n - 1) return;
+      var st = tlp.scrollTrigger, frac = (0.45 + (i + 0.45) * parProduit) / (0.6 + n * parProduit);
+      lenis.scrollTo(st.start + (st.end - st.start) * frac, { duration: 1.2 });
+    }
+    boutons.forEach(function (b) { b.addEventListener('click', function () { allerA(+b.dataset.i); }); });
+    // Glisser la photo vers la gauche ou la droite : modèle suivant ou précédent.
+    if (n > 1) {
+      var x0 = null, y0 = 0;
+      cadre.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1 || e.target.closest('.pellicule')) { x0 = null; return; }
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+      }, { passive: true });
+      cadre.addEventListener('touchend', function (e) {
+        if (x0 == null) return;
+        var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) allerA(courant + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
     ScrollTrigger.create({ trigger: plan, start: 'top 50%', end: 'bottom 50%', onToggle: function (s) { rayonActif(plan.id, s.isActive); } });
   });
   document.querySelectorAll('.groupe').forEach(function (g) {

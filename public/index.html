@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <title>GOST 31 · Les goodies</title>
-<meta name="description" content="Les goodies de GOST 31 : t-shirts, casquettes, pulls, doudoune, bodies bébé, peluche, porte-clés, papeterie, gourdes, couteau, serviettes et foutas, pétanque, montres et mugs. Commande par e-mail.">
+<meta name="description" content="Les goodies de GOST 31 : écusson de Noël en série limitée, t-shirts, casquettes, pulls, doudoune, bodies bébé, peluche, porte-clés, papeterie, gourdes, couteau, serviettes et foutas, pétanque, montres et mugs. Commande par e-mail.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/polices/polices.css">
@@ -353,7 +353,7 @@ a { color: inherit; text-underline-offset: .25em; }
   .ligne .nom { font-size: .9rem; }
 }
 
-/* Pub de lancement (peluche) : s'ouvre à chaque ouverture du site, juste après l'intro. */
+/* Pub de lancement (nouveauté du moment) : s'ouvre à chaque ouverture du site, juste après l'intro. */
 .tailles.arrivage { color: var(--rouge); font: 700 .62rem/1.5 var(--titre); letter-spacing: .2em; text-transform: uppercase; }
 .pub { width: min(860px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 1px solid var(--rouge); background: var(--ecran); color: var(--blanc); overflow: auto; overscroll-behavior: contain;
   box-shadow: 0 0 0 1px rgba(227,20,47,.25), 0 0 80px rgba(227,20,47,.28); }
@@ -380,6 +380,7 @@ a { color: inherit; text-underline-offset: .25em; }
 @media (max-width: 700px) {
   .pub-corps { grid-template-columns: 1fr; }
   .pub-image { aspect-ratio: 16 / 10; min-height: 0; }
+  .pub-image-carre { aspect-ratio: 1; max-height: 46svh; margin-inline: auto; width: auto; }
   .pub-texte { padding: 20px 20px 22px; }
   .pub-texte h2 { margin-top: 8px; }
   .pub-texte p.pub-desc { margin-top: 10px; font-size: .92rem; }
@@ -478,15 +479,15 @@ a { color: inherit; text-underline-offset: .25em; }
 <dialog class="pub" id="pub" aria-labelledby="pub-titre" data-lenis-prevent>
   <button class="fiche-fermer" id="pub-fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
   <div class="pub-corps">
-    <figure class="pub-image"><img src="assets/produits/peluche-panthere.jpg" alt="La peluche panthère noire RAID, couchée" width="900" height="675"><span class="pub-badge">Nouveau</span></figure>
+    <figure class="pub-image pub-image-carre"><img src="assets/produits/ecusson-noel.jpg" alt="L’écusson rond Joyeux Noël RAID en PVC 3D" width="900" height="900"><span class="pub-badge">Série limitée</span></figure>
     <div class="pub-texte">
-      <p class="pub-sur">Enfin arrivée</p>
-      <h2 id="pub-titre">La panthère RAID en peluche</h2>
-      <p class="pub-desc">30 cm de douceur, écusson RAID tricolore brodé. Le cadeau parfait pour les petits… et les grands.</p>
-      <p class="pub-prix"><strong>30 €</strong><span>Disponible maintenant</span></p>
+      <p class="pub-sur">Édition de Noël</p>
+      <h2 id="pub-titre">L’écusson PVC Joyeux Noël RAID</h2>
+      <p class="pub-desc">La panthère en bonnet de Noël, le Père Noël opérateur et toute sa troupe en PVC 3D, dos velcro. Une série limitée à ne pas laisser filer.</p>
+      <p class="pub-prix"><strong>10 €</strong><span>Série limitée</span></p>
       <div class="pub-actions">
-        <a class="bouton-blanc" id="pub-reserver" href="#">Commander la mienne</a>
-        <a class="bouton-ligne" id="pub-voir" href="#plan-peluche">Voir la peluche</a>
+        <a class="bouton-blanc" id="pub-reserver" href="#">Commander le mien</a>
+        <a class="bouton-ligne" id="pub-voir" href="#plan-serie-limitee">Voir l’écusson</a>
       </div>
       <p class="pub-note">Commande par e-mail, règlement à la remise.</p>
     </div>
@@ -854,9 +855,9 @@ a { color: inherit; text-underline-offset: .25em; }
   window.addEventListener('resize', majBandeau);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { majBandeau(); ScrollTrigger.refresh(); });
   function ouvrirSite() { bandeau.classList.add('visible'); document.getElementById('barre').classList.add('visible'); lenis.start(); ScrollTrigger.refresh(); setTimeout(montrerPub, 700); }
-  // Pub de lancement de la peluche : à chaque ouverture du site (après l'intro).
+  // Pub de lancement (écusson de Noël) : à chaque ouverture du site (après l'intro).
   var pub = document.getElementById('pub');
-  document.getElementById('pub-reserver').href = Outils.mailto('Bonjour,\nJe souhaite commander :\n- 1 × Peluche panthère RAID (30 €)\nQuantité : …\nNom : …\nMerci !');
+  document.getElementById('pub-reserver').href = Outils.mailto('Bonjour,\nJe souhaite commander :\n- 1 × Écusson PVC Joyeux Noël RAID (10 €)\nQuantité : …\nNom : …\nMerci !');
   function montrerPub() {
     if (pub.open || fiche.open) return;
     pub.showModal(); lenis.stop();

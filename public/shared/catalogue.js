@@ -44,7 +44,9 @@ window.CATALOGUE = [
   },
   {
     id: 'enfant', groupe: 'textile', titre: 'Enfant', court: 'Enfant',
-    produits: []
+    produits: [
+      { id: 'tshirt-enfant-noir', nom: 'T-shirt enfant noir RAID', desc: 'Noir, écusson RAID Police Nationale sur la poitrine, drapeau tricolore sur la manche, grand RAID gris dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-enfant-noir.jpg', w: 900, h: 600, tailles: ['12 ans'] }
+    ]
   },
   {
     id: 'bodies', groupe: 'textile', titre: 'Bébé', court: 'Bébé',

@@ -134,7 +134,7 @@ window.CATALOGUE = [
   {
     id: 'ecussons', titre: 'Écussons', court: 'Écussons',
     produits: [
-      { id: 'ecusson-noel', nom: 'Écusson PVC Joyeux Noël RAID · Série limitée', desc: 'Écusson rond en PVC 3D, dos velcro. Panthère au bonnet de Noël, Père Noël opérateur, bonhomme de neige et pain d’épices en tenue RAID, sapins et bande tricolore. Haute résistance et étanche. Édition de Noël en série limitée.', prix: 10, unite: 'pièce', img: 'ecusson-noel.jpg', w: 900, h: 900 }
+      { id: 'ecusson-noel', nom: 'Écusson PVC Joyeux Noël RAID · Série limitée', desc: 'Écusson rond en PVC 3D, Ø 80 mm, dos velcro. Panthère au bonnet de Noël, Père Noël opérateur, bonhomme de neige et pain d’épices en tenue RAID, sapins et bande tricolore. Haute résistance et étanche. Édition de Noël en série limitée.', prix: 10, unite: 'pièce', img: 'ecusson-noel.jpg', w: 900, h: 900 }
     ]
   },
   {

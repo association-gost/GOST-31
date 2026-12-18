@@ -130,6 +130,16 @@ window.CATALOGUE = [
       { id: 'stylo', nom: 'Stylo RAID', desc: 'Stylo bille noir mat à clip, embout stylet pour écran tactile. RAID et panthère gravés.', prix: 2.5, unite: 'pièce', img: 'stylo.jpg', w: 900, h: 900 }
     ]
   },
+  {
+    id: 'pochettes', titre: 'Pochettes velours', court: 'Pochettes',
+    produits: [
+      { id: 'pochette-l-rose', nom: 'Pochette velours grand modèle rose poudré', desc: 'Pochette en velours avec fermeture éclair dorée brillante, multi-usages, doublure zippée cachée. Taille L : 30 × 20 cm.', prix: 20, unite: 'pièce', img: 'pochette-rose.jpg', w: 900, h: 600 },
+      { id: 'pochette-l-vert', nom: 'Pochette velours grand modèle vert forêt', desc: 'Pochette en velours avec fermeture éclair dorée brillante, multi-usages, doublure zippée cachée. Taille L : 30 × 20 cm.', prix: 20, unite: 'pièce', img: 'pochette-vert.jpg', w: 900, h: 600 },
+      { id: 'pochette-l-vert-de-gris', nom: 'Pochette velours grand modèle vert-de-gris', desc: 'Pochette en velours avec fermeture éclair dorée brillante, multi-usages, doublure zippée cachée. Taille L : 30 × 20 cm.', prix: 20, unite: 'pièce', img: 'pochette-vert-de-gris.jpg', w: 900, h: 600 },
+      { id: 'pochette-l-bleu-nuit', nom: 'Pochette velours grand modèle bleu nuit', desc: 'Pochette en velours avec fermeture éclair dorée brillante, multi-usages, doublure zippée cachée. Taille L : 30 × 20 cm.', prix: 20, unite: 'pièce', img: 'pochette-bleu-nuit.jpg', w: 900, h: 600 },
+      { id: 'pochette-s-bordeaux', nom: 'Pochette velours petit modèle bordeaux', desc: 'Pochette en velours avec fermeture éclair dorée brillante, multi-usages, doublure zippée cachée. Taille S : 17 × 12 cm, surface d’utilisation 15 × 9 cm.', prix: 15, unite: 'pièce', img: 'pochette-bordeaux.jpg', w: 900, h: 600 }
+    ]
+  },
   { id: 'verrerie', titre: 'Verrerie', court: 'Verrerie', produits: [] },
   {
     id: 'ecussons', titre: 'Écussons', court: 'Écussons',

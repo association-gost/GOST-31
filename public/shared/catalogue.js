@@ -4,7 +4,7 @@
 // une page d'accueil qui présente ses sous-parties, puis chaque rayon comme d'habitude.
 // Les rayons restent séparés pour les promos et l'admin.
 window.GROUPES = {
-  textile: { titre: 'Textile', court: 'Textile', intro: 'Quatre rayons à découvrir : t-shirts, pulls à capuche, doudoune sans manches et bodies bébé.' }
+  textile: { titre: 'Textile', court: 'Textile', intro: 'Cinq rayons à découvrir : t-shirts, pulls à capuche, doudoune sans manches, enfant et bébé.' }
 };
 
 // Stock (facultatif) : quantité restante par taille. Le site n'affiche que les tailles
@@ -43,7 +43,11 @@ window.CATALOGUE = [
     ]
   },
   {
-    id: 'bodies', groupe: 'textile', titre: 'Bodies bébé', court: 'Bodies',
+    id: 'enfant', groupe: 'textile', titre: 'Enfant', court: 'Enfant',
+    produits: []
+  },
+  {
+    id: 'bodies', groupe: 'textile', titre: 'Bébé', court: 'Bébé',
     produits: [
       { id: 'body-blanc', nom: 'Body bébé blanc', desc: 'Blanc, manches longues, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore.', prix: 15, unite: 'pièce', img: 'body-blanc.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] },
       { id: 'body-noir', nom: 'Body bébé noir', desc: 'Noir, manches longues, pressions à l’entrejambe. Imprimé panthère couchée sur le logo RAID à la croix occitane, bande tricolore, lettres blanches.', prix: 15, unite: 'pièce', img: 'body-noir.jpg', w: 900, h: 985, tailles: ['6 mois', '9 mois', '12 mois', '18 mois'] },

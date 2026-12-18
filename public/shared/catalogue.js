@@ -52,7 +52,7 @@ window.CATALOGUE = [
   {
     id: 'peluche', titre: 'Peluche', court: 'Peluche',
     produits: [
-      { id: 'peluche-panthere', nom: 'Peluche panthère RAID', desc: 'Panthère noire couchée de 30 cm, toute douce, yeux dorés, collier bleu et écusson RAID tricolore brodé sur le poitrail.', prix: 30, unite: 'pièce', img: 'peluche-panthere.jpg', w: 900, h: 675, stock: 100, arrivage: true }
+      { id: 'peluche-panthere', nom: 'Peluche panthère RAID', desc: 'Panthère noire couchée de 30 cm, toute douce, yeux dorés, collier bleu et écusson RAID tricolore brodé sur le poitrail.', prix: 30, unite: 'pièce', img: 'peluche-panthere.jpg', w: 900, h: 675, stock: 40 }
     ]
   },
   {
@@ -77,7 +77,7 @@ window.CATALOGUE = [
   {
     id: 'petanque', titre: 'Pétanque', court: 'Pétanque',
     produits: [
-      { id: 'petanque', nom: 'Boules de pétanque OBUT', desc: 'Modèle lisse, 100 % inox, Ø 73 mm, 620 g minimum. Gravées RAID, livrées avec pochette.', prix: 75, unite: 'les 3 boules', img: 'petanque.jpg', w: 900, h: 600, stock: 0 }
+      { id: 'petanque', nom: 'Boules de pétanque OBUT', desc: 'Modèle lisse, 100 % inox, Ø 73 mm, 620 g minimum. Gravées RAID, livrées avec pochette.', prix: 75, unite: 'les 3 boules', img: 'petanque.jpg', w: 900, h: 600, stock: 2 }
     ]
   },
   {

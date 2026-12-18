@@ -45,7 +45,11 @@ window.CATALOGUE = [
   {
     id: 'enfant', groupe: 'textile', titre: 'Enfant', court: 'Enfant',
     produits: [
-      { id: 'tshirt-enfant-noir', nom: 'T-shirt enfant noir RAID', desc: 'Noir, écusson RAID Police Nationale sur la poitrine, drapeau tricolore sur la manche, grand RAID gris dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-enfant-noir.jpg', w: 900, h: 600, tailles: ['12 ans'] }
+      { id: 'tshirt-enfant-noir', nom: 'T-shirt enfant noir RAID', desc: 'Noir, écusson RAID Police Nationale sur la poitrine, drapeau tricolore sur la manche, grand RAID gris dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-enfant-noir.jpg', w: 900, h: 600, tailles: ['10/12 ans'] },
+      { id: 'tshirt-enfant-since-blanc', nom: 'T-shirt enfant Since 1985 blanc', desc: 'Blanc, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » gris dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-enfant-since-blanc.jpg', w: 900, h: 600, tailles: ['10/12 ans'] },
+      { id: 'tshirt-enfant-since-vert', nom: 'T-shirt enfant Since 1985 Green Ranger', desc: 'Green Ranger, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » sable dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-enfant-since-vert.jpg', w: 900, h: 600, tailles: ['10/12 ans'] },
+      { id: 'tshirt-enfant-since-anthracite', nom: 'T-shirt enfant Since 1985 anthracite', desc: 'Gris anthracite, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » blanc dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-enfant-since-anthracite.jpg', w: 900, h: 600, tailles: ['10/12 ans'] },
+      { id: 'tshirt-enfant-since-noir', nom: 'T-shirt enfant Since 1985 noir', desc: 'Noir, petit logo croix occitane tricolore sur la poitrine, grand sceau RAID « Since 1985 » gris dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-enfant-since-noir.jpg', w: 900, h: 600, tailles: ['10/12 ans'] }
     ]
   },
   {

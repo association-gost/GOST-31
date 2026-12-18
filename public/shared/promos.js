@@ -11,12 +11,22 @@ window.Promos = (function () {
     return new Date(iso).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' });
   }
 
+  // Promos inscrites directement dans le site (en plus de celles de l'admin).
+  // Elles s'affichent seules entre « debut » et « fin », puis disparaissent.
+  var FIXES = [
+    { id: 'noel-2026-breacher', cible_type: 'produit', cible_id: 'tshirt-breacher', type: 'prix', valeur: 10,
+      debut: '2026-12-01T00:00:00+01:00', fin: '2026-12-25T23:59:59+01:00', titre: 'Promo de Noël' },
+    { id: 'noel-2026-omega', cible_type: 'produit', cible_id: 'tshirt-omega', type: 'prix', valeur: 10,
+      debut: '2026-12-01T00:00:00+01:00', fin: '2026-12-25T23:59:59+01:00', titre: 'Promo de Noël' }
+  ];
+
   function charger() {
-    if (!window.fetch || location.protocol === 'file:') return Promise.resolve([]);
+    if (!window.fetch || location.protocol === 'file:') return Promise.resolve(FIXES.slice());
     return fetch('/api/promos', { headers: { Accept: 'application/json' }, credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : { promos: [] }; })
       .then(function (d) { return Array.isArray(d.promos) ? d.promos : []; })
-      .catch(function () { return []; });
+      .catch(function () { return []; })
+      .then(function (l) { return l.concat(FIXES); });
   }
 
   // Meilleur prix promo par produit : { id produit : { promo, prix, produit, rayon } }

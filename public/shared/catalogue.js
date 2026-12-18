@@ -62,6 +62,12 @@ window.CATALOGUE = [
     ]
   },
   {
+    id: 'serie-limitee', titre: 'Série limitée', court: 'Série limitée',
+    produits: [
+      { id: 'ecusson-noel', nom: 'Écusson PVC Joyeux Noël RAID', desc: 'Écusson rond en PVC 3D, dos velcro. Panthère au bonnet de Noël, Père Noël opérateur, bonhomme de neige et pain d’épices en tenue RAID, sapins et bande tricolore. Haute résistance et étanche. Édition de Noël en série limitée.', prix: 10, unite: 'pièce', img: 'ecusson-noel.jpg', w: 900, h: 900 }
+    ]
+  },
+  {
     id: 'peluche', titre: 'Peluche', court: 'Peluche',
     produits: [
       { id: 'peluche-panthere', nom: 'Peluche panthère RAID', desc: 'Panthère noire couchée de 30 cm, toute douce, yeux dorés, collier bleu et écusson RAID tricolore brodé sur le poitrail.', prix: 30, unite: 'pièce', img: 'peluche-panthere.jpg', w: 900, h: 675, stock: 40 }

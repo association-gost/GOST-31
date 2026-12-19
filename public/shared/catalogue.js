@@ -121,7 +121,7 @@ window.CATALOGUE = [
     produits: [
       { id: 'gourde-noire', nom: 'Gourde noire RAID', desc: 'Gourde en métal noir mat, 550 ml, bouchon vissé. Insigne RAID « Since 1985 » gravé argent.', prix: 20, unite: 'pièce', img: 'gourde-noire.jpg', w: 900, h: 900 },
       { id: 'gourde-cuivre', nom: 'Gourde cuivre RAID', desc: 'Gourde en métal finition cuivre brossé, 550 ml, bouchon vissé. Insigne RAID « Since 1985 » gravé.', prix: 20, unite: 'pièce', img: 'gourde-cuivre.jpg', w: 900, h: 900 },
-      { id: 'tumbler-noir', nom: 'Tumbler RAID 1,2 L', desc: 'Noir, gobelet isotherme en inox avec poignée, grand sceau RAID « Since 1985 » gravé. Couvercle avec paille incluse réutilisable. Garde le froid longtemps, accepte les boissons chaudes. Grande capacité : 1 200 ml.', prix: 15, unite: 'pièce', img: 'tumbler-noir.jpg', w: 900, h: 985 }
+      { id: 'tumbler-noir', nom: 'Tumbler RAID 1,2 L', desc: 'Noir, gobelet isotherme en inox avec poignée, grand sceau RAID « Since 1985 » gravé. Couvercle avec paille incluse, amovible et réutilisable. Garde le froid longtemps, accepte les boissons chaudes. Grande capacité : 1 200 ml. Sans BPA, compatible lave-vaisselle.', prix: 15, unite: 'pièce', img: 'tumbler-noir.jpg', w: 900, h: 985 }
     ]
   },
   {

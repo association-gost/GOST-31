@@ -39,7 +39,7 @@ window.CATALOGUE = [
   {
     id: 'doudoune', groupe: 'textile', titre: 'Doudoune sans manches', court: 'Doudoune',
     produits: [
-      { id: 'doudoune', nom: 'Doudoune sans manches', desc: 'Noire, col montant, zip central et poches zippées. Panthère brodée sur la poitrine.', prix: 50, unite: 'pièce', img: 'doudoune.jpg', w: 822, h: 900 }
+      { id: 'doudoune', nom: 'Doudoune sans manches', desc: 'Noire, col montant, zip central et poches zippées. Panthère brodée sur la poitrine.', prix: 50, unite: 'pièce', img: 'doudoune.jpg', w: 822, h: 900, plusDe: ['L'] }
     ]
   },
   {

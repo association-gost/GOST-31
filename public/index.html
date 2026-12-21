@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <title>GOST 31 · Les goodies</title>
-<meta name="description" content="Les goodies de GOST 31 : écusson de Noël en série limitée, t-shirts, casquettes, pulls, doudoune, bodies bébé, peluche, porte-clés, papeterie, gourdes, couteau, serviettes et foutas, pétanque, montres et mugs. Commande par e-mail.">
+<meta name="description" content="Les goodies de GOST 31 : t-shirt 10 ans RAID Toulouse en série limitée, écusson de Noël, t-shirts, casquettes, pulls, doudoune, bodies bébé, peluche, porte-clés, papeterie, gourdes, couteau, serviettes et foutas, pétanque, montres et mugs. Commande par e-mail.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/polices/polices.css">
@@ -386,7 +386,7 @@ a { color: inherit; text-underline-offset: .25em; }
 @keyframes pub-entree { from { opacity: 0; transform: translateY(40px) scale(.9); } }
 .pub-corps { display: grid; grid-template-columns: 1.15fr 1fr; }
 .pub-image { position: relative; margin: 0; overflow: hidden; background: #000; min-height: 100%; }
-.pub-image img { display: block; width: 100%; height: 100%; object-fit: cover; animation: pub-zoom 9s ease-out both; }
+.pub-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; animation: pub-zoom 9s ease-out both; }
 @keyframes pub-zoom { from { transform: scale(1.14); } }
 .pub-badge { position: absolute; left: 16px; top: 16px; padding: 9px 12px; background: var(--rouge); color: #fff; font: 700 .66rem/1 var(--titre); letter-spacing: .26em; text-transform: uppercase;
   animation: pub-pulse 1.6s ease-in-out infinite; }
@@ -404,6 +404,8 @@ a { color: inherit; text-underline-offset: .25em; }
   .pub-corps { grid-template-columns: 1fr; }
   .pub-image { aspect-ratio: 16 / 10; min-height: 0; }
   .pub-image-carre { aspect-ratio: 1; max-height: 46svh; margin-inline: auto; width: auto; }
+  .pub-image-portrait { aspect-ratio: 3 / 4; max-height: 50svh; margin-inline: auto; width: auto; }
+  .pub-image-portrait .pub-badge { top: auto; bottom: 14px; }
   .pub-texte { padding: 20px 20px 22px; }
   .pub-texte h2 { margin-top: 8px; }
   .pub-texte p.pub-desc { margin-top: 10px; font-size: .92rem; }
@@ -502,15 +504,15 @@ a { color: inherit; text-underline-offset: .25em; }
 <dialog class="pub" id="pub" aria-labelledby="pub-titre" data-lenis-prevent>
   <button class="fiche-fermer" id="pub-fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
   <div class="pub-corps">
-    <figure class="pub-image pub-image-carre"><img src="assets/produits/ecusson-noel.jpg" alt="L’écusson rond Joyeux Noël RAID en PVC 3D" width="900" height="900"><span class="pub-badge">Série limitée</span></figure>
+    <figure class="pub-image pub-image-portrait"><img src="assets/produits/tshirt-10ans.jpg" alt="Le t-shirt noir 10 ans RAID Toulouse, logo doré sur la poitrine" width="900" height="1200"><span class="pub-badge">Série limitée</span></figure>
     <div class="pub-texte">
-      <p class="pub-sur">Édition de Noël</p>
-      <h2 id="pub-titre">L’écusson PVC Joyeux Noël RAID</h2>
-      <p class="pub-desc">La panthère en bonnet de Noël, le Père Noël opérateur et toute sa troupe en PVC 3D, Ø 80 mm, dos velcro. Une série limitée à ne pas laisser filer.</p>
-      <p class="pub-prix"><strong>10 €</strong><span>Série limitée</span></p>
+      <p class="pub-sur">Célébration des 10 ans</p>
+      <h2 id="pub-titre">Le t‑shirt 10 ans RAID Toulouse</h2>
+      <p class="pub-desc">Noir, logo anniversaire « 10 ans RAID Toulouse » doré et tricolore sur la poitrine. Une série limitée pour fêter les 10 ans, à ne pas laisser filer.</p>
+      <p class="pub-prix"><strong>5 €</strong><span>Série limitée</span></p>
       <div class="pub-actions">
         <a class="bouton-blanc" id="pub-reserver" href="#">Commander le mien</a>
-        <a class="bouton-ligne" id="pub-voir" href="#plan-ecussons">Voir l’écusson</a>
+        <a class="bouton-ligne" id="pub-voir" href="#plan-tshirts">Voir le t-shirt</a>
       </div>
       <p class="pub-note">Commande par e-mail, règlement à la remise.</p>
     </div>
@@ -892,9 +894,9 @@ a { color: inherit; text-underline-offset: .25em; }
   window.addEventListener('resize', majBandeau);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { majBandeau(); ScrollTrigger.refresh(); });
   function ouvrirSite() { bandeau.classList.add('visible'); document.getElementById('barre').classList.add('visible'); lenis.start(); ScrollTrigger.refresh(); setTimeout(montrerPub, 700); }
-  // Pub de lancement (écusson de Noël) : à chaque ouverture du site (après l'intro).
+  // Pub de lancement (t-shirt 10 ans) : à chaque ouverture du site (après l'intro).
   var pub = document.getElementById('pub');
-  document.getElementById('pub-reserver').href = Outils.mailto('Bonjour,\nJe souhaite commander :\n- 1 × Écusson PVC Joyeux Noël RAID, série limitée (10 €)\nQuantité : …\nNom : …\nMerci !');
+  document.getElementById('pub-reserver').href = Outils.mailto('Bonjour,\nJe souhaite commander :\n- 1 × T-shirt 10 ans RAID Toulouse, série limitée (5 €)\nTaille : …\nQuantité : …\nNom : …\nMerci !');
   function montrerPub() {
     if (pub.open || fiche.open) return;
     pub.showModal(); lenis.stop();

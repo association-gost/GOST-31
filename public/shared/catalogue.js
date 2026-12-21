@@ -14,6 +14,7 @@ window.CATALOGUE = [
   {
     id: 'tshirts', groupe: 'textile', titre: 'T-shirts', court: 'T-shirts',
     produits: [
+      { id: 'tshirt-10ans', nom: 'T-shirt 10 ans RAID Toulouse · Série limitée', desc: 'Noir, logo anniversaire « 10 ans RAID Toulouse » doré et tricolore sur la poitrine. Série limitée pour célébrer les 10 ans.', prix: 5, unite: 'pièce', img: 'tshirt-10ans.jpg', w: 900, h: 1200 },
       { id: 'tshirt-breacher', nom: 'T-shirt Breacher', desc: 'Green Ranger, logo Breacher sur la poitrine et grand marquage vertical dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-breacher.jpg', w: 900, h: 600 },
       { id: 'tshirt-omega', nom: 'T-shirt Omega', desc: 'Green Ranger, logo Omega sur la poitrine et grand marquage vertical dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-omega.jpg', w: 900, h: 600 },
       { id: 'tshirt-breacher-noir', nom: 'T-shirt Breacher noir', desc: 'Noir, logo Breacher gris sur la poitrine et grand marquage vertical gris dans le dos.', prix: 15, unite: 'pièce', img: 'tshirt-breacher-noir.jpg', w: 900, h: 600 },
